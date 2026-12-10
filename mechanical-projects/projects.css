@@ -1,0 +1,408 @@
+/* Mechanical Projects pages — clean, responsive layout */
+
+/* This stylesheet is loaded only by the Mechanical Projects pages. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.projects-page,
+.projects-page * {
+  font-family: 'Cinzel', serif !important;
+}
+
+.projects-page {
+  width: min(1000px, calc(100% - 32px));
+  max-width: 1000px;
+  margin: 115px auto 65px;
+  padding: clamp(20px, 4vw, 38px);
+  border: 1px solid #72a1de81;
+  border-radius: 22px;
+  background: rgba(8, 0, 32, .88);
+  box-shadow: 0 0 18px #72a1de35;
+  color: #fff;
+  overflow: hidden;
+}
+
+.projects-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.projects-header .eyebrow {
+  margin: 0 0 8px;
+  color: #72c9ff;
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.projects-header h1,
+.projects-header .main-project-title {
+  display: block;
+  width: 100%;
+  margin: 30px auto 14px;
+  color: #f1f1f1;
+  font-size: clamp(25px, 4vw, 40px);
+  line-height: 1.3;
+  text-align: center !important;
+  overflow-wrap: anywhere;
+}
+
+.projects-header .intro,
+.projects-header .notice {
+  width: 100%;
+  max-width: 760px;
+  margin: 10px auto;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.8;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.projects-header .notice {
+  padding: 12px 16px;
+  border: 1px solid #3a6ea5;
+  border-radius: 12px;
+  color: #d9f2ff;
+  background: rgba(20, 75, 130, .2);
+  font-size: 13px;
+}
+
+.project-category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+.project-category-card,
+.download-card {
+  min-width: 0;
+  border: 1px solid #3a6ea5;
+  border-radius: 16px;
+  background: rgba(34, 0, 73, .42);
+  color: #fff;
+  text-decoration: none;
+  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+
+.project-category-card {
+  display: block;
+  min-height: 170px;
+  padding: 24px;
+}
+
+.project-category-card:hover,
+.download-card:hover {
+  border-color: #00b9ff;
+  box-shadow: 0 0 14px #72a1de81;
+  transform: translateY(-2px);
+}
+
+.category-number {
+  color: #72c9ff;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.project-category-card h2 {
+  margin: 12px 0;
+  color: #fff;
+  font-size: 19px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.project-category-card p,
+.download-card p {
+  margin: 8px 0 0;
+  color: #f0f0f5;
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: break-word;
+}
+
+.open-label {
+  display: inline-block;
+  margin-top: 12px;
+  color: #72c9ff;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.download-list {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+}
+
+.download-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  padding: 20px;
+}
+
+.download-card > div {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.download-card h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.download-button {
+  flex: 0 0 auto;
+  display: inline-block;
+  max-width: 100%;
+  padding: 11px 17px;
+  border: 1px solid #55bfff;
+  border-radius: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+  white-space: normal;
+  background: rgba(20, 75, 130, .5);
+}
+
+.download-button:hover {
+  background: rgba(20, 115, 190, .7);
+}
+
+.back-link {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 28px;
+  padding: 10px 18px;
+  border: 1px solid #72a1de81;
+  border-radius: 18px;
+  color: #fff;
+  text-decoration: none;
+  background: #0f1217;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+  .projects-page {
+    width: calc(100% - 24px);
+    margin: 85px auto 35px;
+    padding: 20px 15px;
+  }
+
+  .project-category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .download-card {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .download-button {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 380px) {
+  .projects-page {
+    width: calc(100% - 16px);
+    padding: 16px 12px;
+  }
+
+  .download-card,
+  .project-category-card {
+    padding: 16px;
+  }
+}
+/* FINAL FIX — HEADER AND DOWNLOAD BOX SPACING */
+
+.projects-page .projects-header {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 auto 35px !important;
+    padding: 0 !important;
+    text-align: center !important;
+}
+
+.projects-page .projects-header h1,
+.projects-page .projects-header .main-project-title {
+    width: 100% !important;
+    text-align: center !important;
+    margin: 0 auto 18px !important;
+}
+
+.projects-page .projects-header .intro,
+.projects-page .projects-header .notice {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 760px !important;
+    height: auto !important;
+    margin: 12px auto !important;
+    padding: 12px 16px !important;
+    transform: none !important;
+    float: none !important;
+    clear: both !important;
+    white-space: normal !important;
+    line-height: 1.8 !important;
+    text-align: center !important;
+}
+
+.projects-page .download-list {
+    position: relative !important;
+    display: grid !important;
+    width: 100% !important;
+    margin: 35px auto 0 !important;
+    padding: 0 !important;
+    clear: both !important;
+    gap: 16px !important;
+}
+
+.projects-page,
+.projects-page * {
+    font-family: 'Cinzel', serif !important;
+}
+.projects-header .eyebrow {
+    margin-top: 20px !important;
+}
+
+
+/* PAGE2 galaxy video background */
+#bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Keep page content above the background video */
+.projects-page,
+.container {
+  position: relative;
+  z-index: 1;
+}
+/* Move Mechanical Design Projects heading down */
+.projects-page .projects-header .main-project-title {
+    position: relative !important;
+    top: 25px !important;
+    margin-bottom: 25px !important;
+}
+/* Notice box — keep clear of the card's side borders */
+.projects-page .projects-header .notice {
+    width: calc(100% - 40px) !important;
+    max-width: 700px !important;
+    margin: 16px auto !important;
+    padding: 14px 20px !important;
+}
+
+.projects-page .projects-header .intro {
+    width: calc(100% - 40px) !important;
+    max-width: 700px !important;
+}
+
+@media (max-width: 700px) {
+    .projects-page .projects-header .notice,
+    .projects-page .projects-header .intro {
+        width: calc(100% - 16px) !important;
+        padding: 12px 14px !important;
+    }
+}
+
+/* PORTFOLIO UPDATE HIGHLIGHT */
+
+.projects-page .projects-header .portfolio-update {
+    width: calc(100% - 40px);
+    max-width: 700px;
+    margin: 16px auto 25px;
+    padding: 18px 20px;
+    border: 1px solid rgba(0, 190, 255, 0.65);
+    border-radius: 12px;
+    background: rgba(0, 140, 255, 0.10);
+    box-shadow: 0 0 15px rgba(0, 150, 255, 0.15);
+    color: #d9f2ff;
+    text-align: center;
+}
+
+/* UPDATE LABEL */
+
+.projects-page .projects-header .update-label {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #00d9ff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* UPDATE HEADING */
+
+.projects-page .projects-header .portfolio-update h3 {
+    margin: 5px 0 10px;
+    color: #ffffff;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+/* UPDATE DESCRIPTION */
+
+.projects-page .projects-header .portfolio-update p {
+    margin: 0;
+    color: #d9f2ff;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 700px) {
+    .projects-page .projects-header .portfolio-update {
+        width: calc(100% - 16px);
+        padding: 14px;
+    }
+
+    .projects-page .projects-header .portfolio-update h3 {
+        font-size: 15px;
+    }
+
+    .projects-page .projects-header .portfolio-update p {
+        font-size: 12px;
+    }
+}
