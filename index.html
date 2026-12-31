@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HEMSWORTH | Design Engineer Portfolio</title>
 
+    <link rel="icon" href="data:,">
+
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
@@ -293,10 +295,7 @@
                 </div>
             </div>
 
-            <form class="contact-box autoBlur"
-                  action="mailto:info@hemsworthindustries.com"
-                  method="post"
-                  enctype="text/plain">
+            <form class="contact-box autoBlur" onsubmit="sendMail(event)">
 
                 <label for="name">Full Name</label>
                 <input type="text" id="name" name="Name" required>
@@ -323,6 +322,15 @@
     <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
     <script>
         AOS.init();
+    </script>
+<script>
+        function sendMail(e) {
+            e.preventDefault();
+            const body = [...new FormData(e.target)]
+                .map(([k, v]) => k + ": " + v).join("\r\n");
+            location.href = "mailto:info@hemsworthindustries.com" +
+                "?subject=Website enquiry&body=" + encodeURIComponent(body);
+        }
     </script>
 </body>
 
